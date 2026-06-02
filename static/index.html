@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Core Defense — timohauser.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="nav-logo" href="#">Core Defense</a>
+        <div class="nav-stats">
+          <div class="stat"><span class="stat-label">Gold</span><span class="stat-value" id="hud-gold">150</span></div>
+          <div class="stat"><span class="stat-label">Hull</span><span class="stat-value"><span id="hud-hp">20</span>/<span id="hud-hp-max">20</span></span></div>
+          <div class="stat"><span class="stat-label">Wave</span><span class="stat-value" id="hud-wave">0</span></div>
+          <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="hud-score">0</span></div>
+        </div>
+        <div class="nav-actions">
+          <button class="ghost" id="btn-speed">Speed 1×</button>
+          <button class="ghost" id="btn-new">New Game</button>
+          <button class="ghost primary" id="btn-start">Start Wave <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="layout">
+      <section class="board">
+        <canvas id="game" width="960" height="640"></canvas>
+        <div id="banner" class="banner hidden"></div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-label">Core upgrades</div>
+          <div id="upgrades"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">Threat</div>
+          <ul class="legend">
+            <li><span class="swatch drone"></span><span>Drone — fast, light</span></li>
+            <li><span class="swatch bomber"></span><span>Bomber — slow, heavy</span></li>
+            <li><span class="swatch swarm"></span><span>Swarm — tiny, many</span></li>
+            <li><span class="swatch boss"></span><span>Boss — every 5th wave</span></li>
+            <li><span class="swatch husk"></span><span>Husk — armored, wave 12+</span></li>
+            <li><span class="swatch splitter"></span><span>Splitter — splits on death</span></li>
+            <li><span class="swatch mender"></span><span>Mender — self-regen</span></li>
+            <li><span class="swatch bulwark"></span><span>Bulwark — shielded, 6 hits</span></li>
+            <li><span class="swatch lance"></span><span>Lance — accelerates near core</span></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">How to play</div>
+          <ol class="howto">
+            <li>The core sits at the center. Enemies fly in from every side.</li>
+            <li>The core auto-fires at the closest threats in range.</li>
+            <li>Spend gold on the five upgrade tracks — no cap.</li>
+            <li>Waves auto-start. Press <b>Start Wave</b> to skip the countdown.</li>
+            <li>If the hull hits zero, the core falls. Survive.</li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+
+    <script src="/static/game.js"></script>
+  </body>
+</html>
